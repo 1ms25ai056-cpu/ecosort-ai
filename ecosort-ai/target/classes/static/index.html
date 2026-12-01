@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EcoSort AI – Identify. Recycle. Protect the Planet.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#home"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1f7a4d"/><path d="M9 17c0-5 4-8 14-9-1 10-4 14-9 14-3 0-5-2-5-5z" fill="#fff"/></svg>EcoSort AI</a>
+  <button id="menuBtn" class="menu" aria-label="Open menu">Menu</button>
+  <nav id="links">
+    <a href="#home">Home</a><a href="#identify">Identify E-Waste</a><a href="#guide">Recycling Guide</a><a href="#centres">Find Centres</a><a href="#about">About</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <div>
+    <h1>Give Your E-Waste a Second Life.</h1>
+    <p class="lead">Identify discarded electronic devices using images or voice queries and discover safe, responsible recycling methods.</p>
+    <div class="row"><a class="btn" href="#identify">Get Started</a><a class="btn alt" href="#guide">Explore Recycling Guide</a></div>
+  </div>
+  <svg class="art" viewBox="0 0 320 320" role="img" aria-label="A phone and circuit board inside a recycling loop">
+    <circle cx="160" cy="160" r="150" fill="#e6f2ec"/>
+    <g fill="none" stroke="#1f7a4d" stroke-width="10" stroke-linecap="round">
+      <path d="M70 130a95 95 0 0 1 165-40"/><path d="M250 190a95 95 0 0 1-165 40"/>
+    </g>
+    <path d="M238 62l4 36-34-10z M82 258l-4-36 34 10z" fill="#1f7a4d"/>
+    <rect x="124" y="98" width="72" height="124" rx="12" fill="#2b2f33"/>
+    <rect x="132" y="110" width="56" height="88" rx="4" fill="#fff"/>
+    <g stroke="#1f7a4d" stroke-width="3" fill="none"><path d="M142 130h20v18h16M142 168h14v14h22"/></g>
+    <circle cx="160" cy="210" r="4" fill="#9aa3a8"/>
+  </svg>
+</section>
+
+<section id="identify" class="band">
+  <div class="wrap">
+    <h2>Identify e-waste</h2>
+    <p class="sub">Upload, drag and drop, or take a photo of a discarded device.</p>
+    <div class="grid2">
+      <div class="card">
+        <div id="drop" class="drop" tabindex="0">
+          <img id="preview" alt="Preview of the selected image" hidden>
+          <p id="dropText">Drag an image here, or choose one below</p>
+        </div>
+        <input type="file" id="fileInput" accept="image/*" hidden>
+        <div class="row">
+          <button class="btn alt" id="pickBtn">Upload image</button>
+          <button class="btn alt" id="camBtn">Use camera</button>
+          <button class="btn" id="identifyBtn" disabled>Identify</button>
+        </div>
+        <div id="camBox" hidden>
+          <video id="video" autoplay playsinline muted></video>
+          <div class="row"><button class="btn" id="snapBtn">Capture photo</button><button class="btn alt" id="camClose">Close camera</button></div>
+        </div>
+        <p id="imgStatus" class="note" role="status"></p>
+        <p class="note badge">Demo mode: the item is guessed from the file name only (for example “old_laptop.jpg”). No trained AI model is connected, so no confidence score is shown.</p>
+      </div>
+      <div class="card" id="resultCard">
+        <h3>Result</h3>
+        <div id="imgResult"><p class="note">Your result will appear here. You can also pick an item to see its guidance:</p>
+          <div id="chips" class="chips"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="voice" class="wrap">
+  <h2>Voice assistant</h2>
+  <p class="sub">Ask out loud, for example: “How do I recycle an old mobile phone?”</p>
+  <div class="grid2">
+    <div class="card center">
+      <button id="micBtn" class="mic" aria-label="Start recording"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff"><path d="M12 15a4 4 0 0 0 4-4V6a4 4 0 0 0-8 0v5a4 4 0 0 0 4 4zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.9V22h2v-3.1A8 8 0 0 0 20 11z"/></svg></button>
+      <div class="row mid"><button class="btn" id="startBtn">Start</button><button class="btn alt" id="stopBtn" disabled>Stop</button></div>
+      <label class="note" for="queryInput">Recognised text (you can edit it or type):</label>
+      <input id="queryInput" type="text" placeholder="Where can I dispose of laptop batteries?">
+      <button class="btn" id="askBtn">Search</button>
+      <p id="voiceStatus" class="note" role="status"></p>
+    </div>
+    <div class="card"><h3>Answer</h3><div id="voiceResult"><p class="note">Try: “How should I recycle an old charger?”</p></div></div>
+  </div>
+</section>
+
+<section id="guide" class="band">
+  <div class="wrap">
+    <h2>Recycling guide</h2>
+    <p class="sub">Safe handling and disposal for common electronic items.</p>
+    <div id="guideGrid" class="cards"></div>
+  </div>
+</section>
+
+<section id="centres" class="wrap">
+  <h2>Find recycling centres</h2>
+  <p class="sub">Enter a city or PIN code. The demonstration data covers Bengaluru.</p>
+  <div class="card">
+    <div class="row"><input id="locInput" type="text" placeholder="e.g. Bengaluru or 562111"><button class="btn" id="locBtn">Search</button></div>
+    <div id="locResult"></div>
+  </div>
+  <p class="note badge">Sample data only. Entries marked “Unverified” are not official; confirm with the centre or the Karnataka State Pollution Control Board before visiting.</p>
+</section>
+
+<section id="about" class="band">
+  <div class="wrap">
+    <h2>About the project</h2>
+    <div class="cards">
+      <div class="card"><h3>What it does</h3><p>EcoSort AI helps people work out what a discarded device is and how to dispose of it safely.</p></div>
+      <div class="card"><h3>Images</h3><p>The photo is uploaded to a Java Spring Boot service. Today a labelled demo matches the file name; a trained model can replace it later through one Java interface.</p></div>
+      <div class="card"><h3>Voice</h3><p>The browser’s Web Speech API turns speech into text, and the server matches it to an item’s guidance.</p></div>
+      <div class="card"><h3>Location</h3><p>Guidance is paired with collection centres for your area, always marked verified or unverified.</p></div>
+      <div class="card"><h3>Why it matters</h3><p>E-waste holds toxic metals and valuable materials. Proper recycling keeps both out of landfill and soil.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap fgrid">
+    <div><strong class="brand-f">EcoSort AI</strong><p>A college project on multimodal e-waste classification and recycling guidance.</p></div>
+    <div class="flinks"><a href="#home">Home</a><a href="#identify">Identify E-Waste</a><a href="#guide">Recycling Guide</a><a href="#centres">Find Centres</a><a href="#about">About</a></div>
+  </div>
+  <p class="wrap fine">© 2026 EcoSort AI. Never put electronics in household waste: hand them to an authorised recycler.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
